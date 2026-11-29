@@ -316,9 +316,9 @@ MF_MAGIC_AQUARIUM: 1
   A machine can't go faster than one tick, so a higher speed uses the maximum.
 - `0`, negative or invalid values use `1` and a warning is logged.
 - Compressed refineries use the speed of their original refinery.
-- The machine lore shows the real time (e.g. `Speed: 1 output every 2 s` for Refinery II at speed 2).
-  Changing a speed changes the item lore, so machines made before and after a change are different
-  items for stacking and Networks: set the speeds once and avoid changing them later.
+- The machine lore always shows the **base time** (speed 1). Changing a speed never changes the item, so
+  machines made before and after a change stay the same item (stacking, Networks, Quantum storage).
+  The real time still follows `speed.yml`.
 - The old `seconds-per-output` option in `config.yml` is no longer used and is removed automatically.
 - Changes need a **server restart**. Missing machines are added automatically.
 
