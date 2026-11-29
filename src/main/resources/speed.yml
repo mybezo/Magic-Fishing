@@ -4,8 +4,8 @@
 #
 # Time per output = base time / speed
 #   Magic Fish Refinery I    base 15 s   (max speed 30)
-#   Magic Fish Refinery II   base 8 s    (max speed 16)
-#   Magic Fish Refinery III  base 2 s    (max speed 4)
+#   Magic Fish Refinery II   base 4 s    (max speed 8)
+#   Magic Fish Refinery III  base 1 s    (max speed 2)
 #   Magic Aquarium           base 180 s  (max speed 360, time per new fish)
 #
 # Machines run on Slimefun ticks (default 0.5 s), so the time is rounded to 0.5 s

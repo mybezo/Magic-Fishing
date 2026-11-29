@@ -85,8 +85,8 @@ All machines are crafted in the **Enhanced Crafting Table** and need **electrici
 | Machine | Energy | Speed | Recipe |
 |---|---|---|---|
 | **Magic Fish Refinery I** | 100 J/tick | 1 output / 15 s | Hardened Metal, Aqua Core, Hardened Metal / Electric Motor, Ancient Rune [Water], Electric Motor / Hardened Metal, Medium Capacitor, Hardened Metal |
-| **Magic Fish Refinery II** | 250 J/tick | 1 output / 8 s | Reinforced Alloy, Aqua Core, Reinforced Alloy / Advanced Circuit Board, Refinery I, Advanced Circuit Board / Reinforced Alloy, Large Capacitor, Reinforced Alloy |
-| **Magic Fish Refinery III** | 1000 J/tick | 1 output / 2 s | Blistering Ingot, Aqua Core, Blistering Ingot / Carbonado, Refinery II, Carbonado / Reinforced Plate, Carbonado Edged Capacitor, Reinforced Plate |
+| **Magic Fish Refinery II** | 250 J/tick | 1 output / 4 s | Reinforced Alloy, Aqua Core, Reinforced Alloy / Advanced Circuit Board, Refinery I, Advanced Circuit Board / Reinforced Alloy, Large Capacitor, Reinforced Alloy |
+| **Magic Fish Refinery III** | 1000 J/tick | 1 output / 1 s | Blistering Ingot, Aqua Core, Blistering Ingot / Carbonado, Refinery II, Carbonado / Reinforced Plate, Carbonado Edged Capacitor, Reinforced Plate |
 | **Magic Aquarium** | 150 J/tick | 1 fish / 180 s | Hardened Glass ×3 / Aqua Core, Ancient Rune [Water], Aqua Core / Reinforced Alloy, Advanced Circuit Board, Reinforced Alloy |
 
 > **Cargo:** cargo nodes can **pull outputs** from every machine and **insert Fish Pellet** into the
@@ -308,15 +308,15 @@ MF_MAGIC_AQUARIUM: 1
 | Machine | ID | Base time (speed 1) | Max speed |
 |---|---|---|---|
 | Magic Fish Refinery I | `MF_FISH_REFINERY_1` | 15 s | 30 |
-| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 8 s | 16 |
-| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 2 s | 4 |
+| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 4 s | 8 |
+| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 1 s | 2 |
 | Magic Aquarium | `MF_MAGIC_AQUARIUM` | 180 s per new fish | 360 |
 
 - Time per output = **base time / speed**, rounded to Slimefun ticks (0.5 s with the default ticker).
   A machine can't go faster than one tick, so a higher speed uses the maximum.
 - `0`, negative or invalid values use `1` and a warning is logged.
 - Compressed refineries use the speed of their original refinery.
-- The machine lore shows the real time (e.g. `Speed: 1 output every 4 s` for Refinery II at speed 2).
+- The machine lore shows the real time (e.g. `Speed: 1 output every 2 s` for Refinery II at speed 2).
   Changing a speed changes the item lore, so machines made before and after a change are different
   items for stacking and Networks: set the speeds once and avoid changing them later.
 - The old `seconds-per-output` option in `config.yml` is no longer used and is removed automatically.
