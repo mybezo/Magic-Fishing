@@ -177,9 +177,9 @@ object Items {
             "",
             "&8\u25B8 &7Energy: &e$energy J/tick",
             "&8\u25B8 &7Buffer: &e${energy * 2} J",
-            // Always the base time (speed 1), so the lore never changes with speed.yml and items made
-            // before / after a speed change stay the same item (stacking, Networks, Quantum storage).
-            "&8\u25B8 &7Speed: &f1 $unit every ${MachineSpeed.format(timing.baseSeconds)} s"
+            // The real time (base / speed), like the items already on servers. Changing speed.yml changes
+            // this line, so set the speeds once; the item updater brings touched items up to date.
+            "&8\u25B8 &7Speed: &f1 $unit every ${MachineSpeed.format(timing.seconds)} s"
         )
 
         val refineryEnergy = mapOf(1 to 100, 2 to 250, 3 to 1000)
