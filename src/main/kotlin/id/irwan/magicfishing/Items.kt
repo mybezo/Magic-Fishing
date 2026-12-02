@@ -56,7 +56,7 @@ object Items {
         if (configVersion < 5) cfg.set("minigame.enabled", false)
         cfg.set("config-version", CONFIG_VERSION)
         loadSettings(cfg)
-        // Machine speed (speed.yml); moves old seconds-per-output values out of config.yml.
+        // Machine speed is set in machine-speed.yml of Slimefun; moves the old speed.yml / seconds-per-output there.
         MachineSpeed.load(plugin, cfg)
         val aqPellets = cInt("machines.$AQUARIUM.pellets-per-fish", 16).coerceAtLeast(1)
 
@@ -172,15 +172,15 @@ object Items {
         }
 
         // ===== Machine =====
-        fun machineLore(energy: Int, timing: MachineSpeed.Timing, unit: String, vararg info: String): Array<String> = arrayOf(
+        fun machineLore(energy: Int, baseSeconds: Double, unit: String, vararg info: String): Array<String> = arrayOf(
             "", *info,
             "",
             "&8\u25B8 &7Energy: &e$energy J/tick",
             "&8\u25B8 &7Buffer: &e${energy * 2} J",
             // Always the base time (speed 1), which matches the machines already on the server. Changing
-            // speed.yml never changes the item, so old and new machines stay the same item (stacking,
-            // Networks auto crafters, Quantum storage); the real time still follows speed.yml.
-            "&8\u25B8 &7Speed: &f1 $unit every ${MachineSpeed.format(timing.baseSeconds)} s"
+            // The machine speed never changes the item, so old and new machines stay the same item (stacking,
+            // Networks auto crafters, Quantum storage); the real time follows machine-speed.yml of Slimefun.
+            "&8\u25B8 &7Speed: &f1 $unit every ${MachineSpeed.format(baseSeconds)} s"
         )
 
         val refineryEnergy = mapOf(1 to 100, 2 to 250, 3 to 1000)
@@ -190,8 +190,8 @@ object Items {
         for (tier in 1..3) {
             val id = "MF_FISH_REFINERY_$tier"
             val energy = cInt("machines.$id.energy-per-tick", refineryEnergy.getValue(tier))
-            val timing = MachineSpeed.get(id)
-            val seconds = timing.seconds
+            // base time: the speed is applied while the machine works (machine-speed.yml of Slimefun)
+            val seconds = MachineSpeed.baseSeconds(id)
             val recipe: Array<ItemStack?> = when (tier) {
                 1 -> arrayOf(
                     sf("HARDENED_METAL_INGOT"), aqua, sf("HARDENED_METAL_INGOT"),
@@ -214,7 +214,7 @@ object Items {
                 SlimefunItemStack(
                     id, refineryBlocks.getValue(tier), "&bMagic Fish Refinery ${roman(tier)}",
                     *machineLore(
-                        energy, timing, "output",
+                        energy, seconds, "output",
                         "&7Turns a magic fish into its resource.",
                         "&7The fish is &fnever consumed&7."
                     )
@@ -226,14 +226,13 @@ object Items {
         }
 
         val aqEnergy = cInt("machines.$AQUARIUM.energy-per-tick", 150)
-        val aqTiming = MachineSpeed.get(AQUARIUM)
-        val aqSeconds = aqTiming.seconds
+        val aqSeconds = MachineSpeed.baseSeconds(AQUARIUM)
         MagicAquarium(
             gMachine,
             SlimefunItemStack(
                 AQUARIUM, Material.LIGHT_BLUE_STAINED_GLASS, "&bMagic Aquarium",
                 *machineLore(
-                    aqEnergy, aqTiming, "fish",
+                    aqEnergy, aqSeconds, "fish",
                     "&7Breeds 2 fish of the same type",
                     "&7into 1 new fish using &6Fish Pellet&7.",
                     "&7Parent fish are &fnever consumed&7.",
@@ -259,9 +258,9 @@ object Items {
         gCompressedMachine.register(Addon)
         gHidden.register(Addon)
         main.compressed = gCompressed
-        val compressedCount = CompressedMachines.register(plugin, refinerySpecs, gCompressedMachine, gHidden) { energy, timing ->
+        val compressedCount = CompressedMachines.register(plugin, refinerySpecs, gCompressedMachine, gHidden) { energy, baseSeconds ->
             machineLore(
-                energy, timing, "output",
+                energy, baseSeconds, "output",
                 "&7Turns magic fish into their resource.",
                 "&7Fish are &fnever consumed&7."
             )
@@ -294,7 +293,7 @@ object Items {
         "energy-per-tick: energy used per Slimefun tick (compressed: multiplied by the batch).",
         "pellets-per-fish (Magic Aquarium): Fish Pellets used per new fish.",
         "",
-        "Machine SPEED is set in speed.yml (default 1, e.g. 2 = twice as fast)."
+        "Machine SPEED is set in machine-speed.yml of Slimefun or with /sf tick speed (default 1, e.g. 2 = twice as fast)."
     )
 
     /**

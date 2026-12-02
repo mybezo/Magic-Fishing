@@ -293,34 +293,34 @@ machines:
   MF_MAGIC_AQUARIUM:  { energy-per-tick: 150, pellets-per-fish: 16 }
 ```
 
-### ⏩ Machine speed (`speed.yml`)
+### ⏩ Machine speed (Slimefun `machine-speed.yml`)
 
-Every machine has a fixed base time and a **speed** multiplier in `plugins/MagicFishing/speed.yml`.
-The default is `1`; set `2` to make a machine twice as fast, `0.5` for half as fast. Decimals are allowed.
+The speed of the machines is set by the Slimefun fork, not by Magic Fishing: edit
+`plugins/Slimefun/machine-speed.yml` (then `/sf tick speed reload`) or use the command:
 
-```yaml
-MF_FISH_REFINERY_1: 1
-MF_FISH_REFINERY_2: 1
-MF_FISH_REFINERY_3: 1
-MF_MAGIC_AQUARIUM: 1
+```
+/sf tick speed MF_FISH_REFINERY_2 2      # twice as fast
+/sf tick speed all 1                     # back to the base time
+/sf tick speed auto on                   # compensate a slow Slimefun tick automatically
 ```
 
-| Machine | ID | Base time (speed 1) | Max speed |
-|---|---|---|---|
-| Magic Fish Refinery I | `MF_FISH_REFINERY_1` | 15 s | 30 |
-| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 4 s | 8 |
-| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 1 s | 2 |
-| Magic Aquarium | `MF_MAGIC_AQUARIUM` | 180 s per new fish | 360 |
+The value is a **speed multiplier**: `1` = the base time, `2` = twice as fast, `0.5` = half as fast.
 
-- Time per output = **base time / speed**, rounded to Slimefun ticks (0.5 s with the default ticker).
-  A machine can't go faster than one tick, so a higher speed uses the maximum.
-- `0`, negative or invalid values use `1` and a warning is logged.
-- Compressed refineries use the speed of their original refinery.
+| Machine | ID | Base time (speed 1) |
+|---|---|---|
+| Magic Fish Refinery I | `MF_FISH_REFINERY_1` | 15 s |
+| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 4 s |
+| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 1 s |
+| Magic Aquarium | `MF_MAGIC_AQUARIUM` | 180 s per new fish |
+
+- Time per output = **base time / speed**, rounded to Slimefun ticks (0.5 s with the default ticker), never
+  faster than one tick. The energy per tick is scaled with the speed, so the **energy per output stays the same**.
+- Compressed refineries use the speed of their original refinery (they are not listed on their own).
 - The machine lore always shows the **base time** (speed 1). Changing a speed never changes the item, so
   machines made before and after a change stay the same item (stacking, Networks, Quantum storage).
-  The real time still follows `speed.yml`.
-- The old `seconds-per-output` option in `config.yml` is no longer used and is removed automatically.
-- Changes need a **server restart**. Missing machines are added automatically.
+- The old `speed.yml` of Magic Fishing is no longer used: its speeds are moved to `machine-speed.yml` once and the
+  file is renamed to `speed.yml.old`. The old `seconds-per-output` option in `config.yml` is removed automatically.
+- Without the Slimefun fork the machines simply run at their base time.
 
 `/mf reload` applies the `fishing` and `minigame` settings right away. Machine energy and speed, the
 aquarium pellet cost and the chances shown in item lore are applied after a **restart**.

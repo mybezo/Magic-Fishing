@@ -39,7 +39,8 @@ interface Compressible {
 
 /**
  * Electric machine whose inputs are NEVER consumed.
- * Uses [energy] J per Slimefun tick and produces 1 output every [seconds] seconds.
+ * Uses [energy] J per Slimefun tick and produces 1 output every [seconds] base seconds
+ * (the speed of machine-speed.yml of Slimefun changes the time and the energy per tick, not the item).
  *
  * Compressed versions ([multiplier] > 1) keep the same speed. When a cycle starts, the batch size is
  * fixed: min(multiplier, [WorkResult.maxBatch], free output space). Energy per tick and the output of a
@@ -101,10 +102,14 @@ abstract class MagicMachine(
     /** Room for 2 ticks at full batch; computed as Long and clamped so it can't overflow. */
     override fun getCapacity(): Int = (energy.toLong() * multiplier * 2).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 
+    /** Compressed machines use the speed (machine-speed.yml of Slimefun) of their original machine. */
+    private val speedId: String = if (multiplier > 1) id.removeSuffix("_X$multiplier") else id
+
     private fun ticksNeeded(): Int {
         val rate = max(1, Slimefun.getTickerTask().tickRate)
-        // seconds are real seconds; one Slimefun tick is [rate] game ticks (20 game ticks = 1 s)
-        return max(1, (seconds * 20.0 / rate).roundToInt())
+        // seconds are the real base seconds; one Slimefun tick is [rate] game ticks (20 game ticks = 1 s)
+        val base = max(1, (seconds * 20.0 / rate).roundToInt())
+        return max(1, SpeedHook.ticks(speedId, base))
     }
 
     /**
@@ -182,7 +187,9 @@ abstract class MagicMachine(
             1
         }
 
-        val cost = (energy.toLong() * batch).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        val baseCost = (energy.toLong() * batch).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        // follows the speed, so the energy of a whole cycle stays the same
+        val cost = SpeedHook.scaleEnergy(speedId, baseCost, getCapacity())
         if (getCharge(loc) < cost) {
             setStatus(menu, Material.ORANGE_STAINED_GLASS_PANE, "&6Not enough energy", "&7Needs $cost J per tick")
             return
