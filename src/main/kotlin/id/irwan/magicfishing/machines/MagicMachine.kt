@@ -1,5 +1,6 @@
 package id.irwan.magicfishing.machines
 
+import id.irwan.magicfishing.SpeedHook
 import id.irwan.magicfishing.icon
 import io.github.thebusybiscuit.slimefun4.api.items.ItemGroup
 import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItem
