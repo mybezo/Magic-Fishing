@@ -31,7 +31,7 @@ generation needed, just water.
 |---|---|
 | Server | Paper (or a fork) **1.20+** |
 | Java | 17+ |
-| Dependency | [Slimefun4](https://github.com/Slimefun/Slimefun4) (built against **RC-37**) |
+| Dependency | The [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu) ([latest build](https://github.com/mybezo/Slimefun4-Gugu/releases/tag/exp)). Built against the Slimefun **RC-37** API, the machine speed needs this edition |
 | Optional | [Geyser](https://geysermc.org/) for Bedrock players |
 
 ## 🔧 Installation
@@ -295,7 +295,7 @@ machines:
 
 ### ⏩ Machine speed (Slimefun `machine-speed.yml`)
 
-The speed of the machines is set by the Slimefun fork, not by Magic Fishing: edit
+The speed of the machines is set by the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu), not by Magic Fishing: edit
 `plugins/Slimefun/machine-speed.yml` (then `/sf tick speed reload`) or use the command:
 
 ```
@@ -320,7 +320,7 @@ The value is a **speed multiplier**: `1` = the base time, `2` = twice as fast, `
   machines made before and after a change stay the same item (stacking, Networks, Quantum storage).
 - The old `speed.yml` of Magic Fishing is no longer used: its speeds are moved to `machine-speed.yml` once and the
   file is renamed to `speed.yml.old`. The old `seconds-per-output` option in `config.yml` is removed automatically.
-- Without the Slimefun fork the machines simply run at their base time.
+- Without the mybezo Slimefun edition the machines simply run at their base time.
 
 `/mf reload` applies the `fishing` and `minigame` settings right away. Machine energy and speed, the
 aquarium pellet cost and the chances shown in item lore are applied after a **restart**.
