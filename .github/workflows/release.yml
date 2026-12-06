@@ -46,7 +46,7 @@ jobs:
             fi
             echo "**Requirements:** Paper 1.20+, Java 17+, Slimefun4 RC-37."
             echo
-            echo "**Install:** put \`MagicFishing-$VERSION.jar\` in \`plugins/\` next to Slimefun and restart the server."
+            echo "**Install:** put \`SF_MagicFishing-$VERSION.jar\` in \`plugins/\` next to Slimefun and restart the server."
             echo
             # The "## <version>" section of CHANGELOG.md, without its heading.
             awk -v v="## $VERSION" '$0 == v {found=1; next} found && /^## / {exit} found' CHANGELOG.md
@@ -64,5 +64,5 @@ jobs:
           name: Magic Fishing ${{ steps.version.outputs.version }}
           prerelease: ${{ steps.version.outputs.prerelease }}
           body_path: release-notes.md
-          files: build/libs/MagicFishing-*.jar
+          files: build/libs/SF_MagicFishing-*.jar
           overwrite_files: true

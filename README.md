@@ -36,7 +36,7 @@ generation needed, just water.
 
 ## 🔧 Installation
 
-1. Download `MagicFishing-<version>.jar` from the [Releases](../../releases) page (if available), or from
+1. Download `SF_MagicFishing-<version>.jar` from the [Releases](../../releases) page (if available), or from
    the latest successful [Actions build](../../actions) under *Artifacts*.
 2. Put it in your server's `plugins/` folder, next to Slimefun.
 3. Restart the server. A `plugins/MagicFishing/config.yml` file is created.
@@ -346,7 +346,7 @@ cd Magic-Fishing
 ./gradlew shadowJar
 ```
 
-The jar is written to `build/libs/MagicFishing-<version>.jar`. Every push is also built by GitHub Actions.
+The jar is written to `build/libs/SF_MagicFishing-<version>.jar`. Every push is also built by GitHub Actions.
 
 ---
 

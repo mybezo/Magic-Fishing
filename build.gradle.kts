@@ -37,7 +37,7 @@ tasks.jar { archiveClassifier.set("plain") }
 
 tasks.shadowJar {
     archiveClassifier.set("")
-    archiveFileName.set("MagicFishing-${project.version}.jar")
+    archiveFileName.set("SF_MagicFishing-${project.version}.jar")
 }
 
 tasks.build { dependsOn(tasks.shadowJar) }
