@@ -316,8 +316,11 @@ The value is a **speed multiplier**: `1` = the base time, `2` = twice as fast, `
 - Time per output = **base time / speed**, rounded to Slimefun ticks (0.5 s with the default ticker), never
   faster than one tick. The energy per tick is scaled with the speed, so the **energy per output stays the same**.
 - Compressed refineries use the speed of their original refinery (they are not listed on their own).
-- The machine lore always shows the **base time** (speed 1). Changing a speed never changes the item, so
-  machines made before and after a change stay the same item (stacking, Networks, Quantum storage).
+- The machine lore does not show the time (it changes with the speed); the base times are in the table above.
+  Changing a speed never changes the item, so machines made before and after a change stay the same item
+  (stacking, Networks, Quantum storage).
+- While a machine works its status slot shows `Producing...`. The Magic Aquarium also shows how many pellets it
+  has used for the current fish.
 - The old `speed.yml` of Magic Fishing is no longer used: its speeds are moved to `machine-speed.yml` once and the
   file is renamed to `speed.yml.old`. The old `seconds-per-output` option in `config.yml` is removed automatically.
 - Without the mybezo Slimefun edition the machines simply run at their base time.
