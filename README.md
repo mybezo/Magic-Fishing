@@ -85,8 +85,8 @@ All machines are crafted in the **Enhanced Crafting Table** and need **electrici
 | Machine | Energy | Speed | Recipe |
 |---|---|---|---|
 | **Magic Fish Refinery I** | 100 J/tick | 1 output / 15 s | Hardened Metal, Aqua Core, Hardened Metal / Electric Motor, Ancient Rune [Water], Electric Motor / Hardened Metal, Medium Capacitor, Hardened Metal |
-| **Magic Fish Refinery II** | 250 J/tick | 1 output / 4 s | Reinforced Alloy, Aqua Core, Reinforced Alloy / Advanced Circuit Board, Refinery I, Advanced Circuit Board / Reinforced Alloy, Large Capacitor, Reinforced Alloy |
-| **Magic Fish Refinery III** | 1000 J/tick | 1 output / 1 s | Blistering Ingot, Aqua Core, Blistering Ingot / Carbonado, Refinery II, Carbonado / Reinforced Plate, Carbonado Edged Capacitor, Reinforced Plate |
+| **Magic Fish Refinery II** | 250 J/tick | 1 output / 10 s | Reinforced Alloy, Aqua Core, Reinforced Alloy / Advanced Circuit Board, Refinery I, Advanced Circuit Board / Reinforced Alloy, Large Capacitor, Reinforced Alloy |
+| **Magic Fish Refinery III** | 1000 J/tick | 1 output / 5 s | Blistering Ingot, Aqua Core, Blistering Ingot / Carbonado, Refinery II, Carbonado / Reinforced Plate, Carbonado Edged Capacitor, Reinforced Plate |
 | **Magic Aquarium** | 150 J/tick | 1 fish / 180 s | Hardened Glass ×3 / Aqua Core, Ancient Rune [Water], Aqua Core / Reinforced Alloy, Advanced Circuit Board, Reinforced Alloy |
 
 > **Cargo:** cargo nodes can **pull outputs** from every machine and **insert Fish Pellet** into the
@@ -309,8 +309,8 @@ The value is a **speed multiplier**: `1` = the base time, `2` = twice as fast, `
 | Machine | ID | Base time (speed 1) |
 |---|---|---|
 | Magic Fish Refinery I | `MF_FISH_REFINERY_1` | 15 s |
-| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 4 s |
-| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 1 s |
+| Magic Fish Refinery II | `MF_FISH_REFINERY_2` | 10 s |
+| Magic Fish Refinery III | `MF_FISH_REFINERY_3` | 5 s |
 | Magic Aquarium | `MF_MAGIC_AQUARIUM` | 180 s per new fish |
 
 - Time per output = **base time / speed**, rounded to Slimefun ticks (0.5 s with the default ticker), never

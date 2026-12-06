@@ -14,8 +14,8 @@ object MachineSpeed {
     /** Base time in real seconds at speed 1, per machine id. */
     val BASE_SECONDS: Map<String, Double> = linkedMapOf(
         "MF_FISH_REFINERY_1" to 15.0,
-        "MF_FISH_REFINERY_2" to 4.0,
-        "MF_FISH_REFINERY_3" to 1.0,
+        "MF_FISH_REFINERY_2" to 10.0,
+        "MF_FISH_REFINERY_3" to 5.0,
         "MF_MAGIC_AQUARIUM" to 180.0
     )
 
