@@ -219,8 +219,7 @@ abstract class MagicMachine(
         }
 
         val now = if (next >= needed) 0 else next
-        val batchLore = if (multiplier > 1) arrayOf("&7Batch: &f$batch&7/&f$multiplier") else emptyArray()
-        val extra = arrayOf(*batchLore, *statusLore(now, needed))
+        val extra = statusLore(now, needed)
         // like the Dust Extractor of Infinity Expansion: only the state, no bar, no percent, no time
         if (extra.isEmpty()) {
             setStatus(menu, Material.LIME_STAINED_GLASS_PANE, "&aProducing...")
