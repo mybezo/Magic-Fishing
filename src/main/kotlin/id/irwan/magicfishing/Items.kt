@@ -172,15 +172,13 @@ object Items {
         }
 
         // ===== Machine =====
-        fun machineLore(energy: Int, baseSeconds: Double, unit: String, vararg info: String): Array<String> = arrayOf(
+        // The time is not in the lore: the machine speed of Slimefun changes it, and the item stays the same,
+        // so old and new machines stay the same item (stacking, Networks auto crafters, Quantum storage).
+        fun machineLore(energy: Int, vararg info: String): Array<String> = arrayOf(
             "", *info,
             "",
             "&8\u25B8 &7Energy: &e$energy J/tick",
-            "&8\u25B8 &7Buffer: &e${energy * 2} J",
-            // Always the base time (speed 1), which matches the machines already on the server. Changing
-            // The machine speed never changes the item, so old and new machines stay the same item (stacking,
-            // Networks auto crafters, Quantum storage); the real time follows machine-speed.yml of Slimefun.
-            "&8\u25B8 &7Speed: &f1 $unit every ${MachineSpeed.format(baseSeconds)} s"
+            "&8\u25B8 &7Buffer: &e${energy * 2} J"
         )
 
         val refineryEnergy = mapOf(1 to 100, 2 to 250, 3 to 1000)
@@ -214,7 +212,7 @@ object Items {
                 SlimefunItemStack(
                     id, refineryBlocks.getValue(tier), "&bMagic Fish Refinery ${roman(tier)}",
                     *machineLore(
-                        energy, seconds, "output",
+                        energy,
                         "&7Turns a magic fish into its resource.",
                         "&7The fish is &fnever consumed&7."
                     )
@@ -232,12 +230,11 @@ object Items {
             SlimefunItemStack(
                 AQUARIUM, Material.LIGHT_BLUE_STAINED_GLASS, "&bMagic Aquarium",
                 *machineLore(
-                    aqEnergy, aqSeconds, "fish",
+                    aqEnergy,
                     "&7Breeds 2 fish of the same type",
                     "&7into 1 new fish using &6Fish Pellet&7.",
                     "&7Parent fish are &fnever consumed&7.",
-                    "&7Consumes &6$aqPellets Fish Pellet &7per fish,",
-                    "&7gradually as progress goes up."
+                    "&7Uses &6$aqPellets Fish Pellet &7per new fish."
                 )
             ),
             arrayOf(
@@ -258,9 +255,9 @@ object Items {
         gCompressedMachine.register(Addon)
         gHidden.register(Addon)
         main.compressed = gCompressed
-        val compressedCount = CompressedMachines.register(plugin, refinerySpecs, gCompressedMachine, gHidden) { energy, baseSeconds ->
+        val compressedCount = CompressedMachines.register(plugin, refinerySpecs, gCompressedMachine, gHidden) { energy, _ ->
             machineLore(
-                energy, baseSeconds, "output",
+                energy,
                 "&7Turns magic fish into their resource.",
                 "&7Fish are &fnever consumed&7."
             )
