@@ -199,11 +199,13 @@ A compressed **Magic Fish Refinery** combines several refineries into one: **x8,
 | Energy | Energy per tick × the operations that actually run |
 | Output | Split into valid stacks; only what fits in the output slots is made, nothing is lost |
 
+**Off by default.** Set `enabled: true` in `compressed.yml` and restart to turn them on.
+
 Find them in **Magic Fishing > Compressed Items** (slot 40). Only the highest enabled tier is listed;
 lower tiers are still craftable. Settings are in `plugins/MagicFishing/compressed.yml`:
 
 ```yaml
-enabled: true
+enabled: false                                                # default, set true to turn the compressed machines on
 multipliers: { x8: true, x16: true, x32: true, x64: true }   # disabling one also disables the tiers above
 machines:
   MF_FISH_REFINERY_1: true

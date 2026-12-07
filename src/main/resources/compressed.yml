@@ -19,8 +19,8 @@
 # Changes require a server restart.
 # Missing options are added automatically, existing values are kept.
 
-# Enable/disable all the compressed machines
-enabled: true
+# Enable/disable all the compressed machines (off by default, set to true to turn them on)
+enabled: false
 
 # Enable/disable each multiplier.
 # Disabling a multiplier also disables all the multipliers above it,

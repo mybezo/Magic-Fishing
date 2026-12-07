@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Compressed machines are off by default.** Set `enabled: true` in `compressed.yml` to turn them on (a server whose `compressed.yml` already has `enabled: true` keeps it).
 - **Item updater**: Magic Fishing items made by older versions (different lore, old glint, bucket/head fish) are updated to the current version when a player joins or opens an inventory, so old and new items stack and match again in Networks auto crafters and Quantum storage. Rods keep their bait and durability. Networks blueprints that already contain old items must be encoded again once.
 - **Machine lore** no longer shows the time, only the energy and the buffer. The status slot of a working machine shows `Producing...` (like the Dust Extractor of Infinity Expansion), without a bar, a percent or a batch; the Magic Aquarium also shows the pellets used. Changing the machine speed never changes the item.
 - **Refinery base times** are now 15 s (I), 10 s (II) and 5 s (III). The energy per tick is unchanged.

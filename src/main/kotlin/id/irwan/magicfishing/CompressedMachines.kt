@@ -50,7 +50,7 @@ object CompressedMachines {
                 changed = true
             }
         }
-        default("enabled", true)
+        default("enabled", false)
         MULTIPLIERS.forEach { default("multipliers.x$it", true) }
         refineries.forEach { default("machines.${it.id}", true) }
         if (changed) cfg.save(file)
@@ -69,7 +69,7 @@ object CompressedMachines {
         lore: (energy: Int, baseSeconds: Double) -> Array<String>
     ): Int {
         val cfg = loadConfig(plugin, refineries)
-        if (!cfg.getBoolean("enabled", true)) return 0
+        if (!cfg.getBoolean("enabled", false)) return 0
 
         // A tier needs every lower tier (its recipe uses the previous tier).
         val tiers = MULTIPLIERS.takeWhile { cfg.getBoolean("multipliers.x$it", true) }
